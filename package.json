@@ -53,7 +53,7 @@
     "@tanstack/devtools-vite": "^0.8.7",
     "@tanstack/react-devtools": "^0.10.15",
     "@tanstack/react-router-devtools": "^1.167.4",
-    "@tanstack/router-cli": "^1.168.0",
+    "@tanstack/router-cli": "^1.168.1",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
     "@types/node": "^26.6.11",
