@@ -82,23 +82,23 @@ function PostPage() {
 					</h2>
 					<div className="grid gap-4 sm:grid-cols-2">
 						{previous && (
-							<div data-testid="previous-post">
+							<div data-testid="previous-post" className="flex flex-col">
 								<span className="mb-2 block text-xs font-medium uppercase tracking-wider text-[var(--text-secondary)]">
 									← Previous
 								</span>
 								<PostCard
 									post={previous}
 									variant="compact"
-									className="h-full"
+									className="flex-1"
 								/>
 							</div>
 						)}
 						{next && (
-							<div data-testid="next-post">
+							<div data-testid="next-post" className="flex flex-col">
 								<span className="mb-2 block text-xs font-medium uppercase tracking-wider text-[var(--text-secondary)]">
 									Next →
 								</span>
-								<PostCard post={next} variant="compact" className="h-full" />
+								<PostCard post={next} variant="compact" className="flex-1" />
 							</div>
 						)}
 					</div>
