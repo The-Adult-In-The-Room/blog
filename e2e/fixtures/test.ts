@@ -1,11 +1,11 @@
 import AxeBuilder from "@axe-core/playwright";
+import { CDPServer } from "@lightpanda/browser";
 import { test as base, chromium } from "@playwright/test";
 import { FeedsPage } from "../pages/FeedsPage";
 import { HomePage } from "../pages/HomePage";
 import { NotFoundPage } from "../pages/NotFoundPage";
 import { PostPage } from "../pages/PostPage";
 import { TagsPage } from "../pages/TagsPage";
-import { LIGHTPANDA_WS_ENDPOINT } from "./lightpanda";
 
 export * from "@playwright/test";
 
@@ -22,9 +22,22 @@ export const test = base.extend<{
 		{},
 		use,
 	) => {
-		const browser = await chromium.connectOverCDP(LIGHTPANDA_WS_ENDPOINT);
-		await use(browser);
-		await browser.close();
+		// One Lightpanda CDP server per worker, on a free port. CDPServer.launch
+		// waits for readiness and close() stops the process.
+		//
+		// Axe accessibility scans return large result payloads via CDP; raise the
+		// default 1 MB websocket message limit so the browser connection stays open.
+		const CDP_MAX_MESSAGE_SIZE = 16 * 1024 * 1024;
+		const server = await CDPServer.launch({
+			args: ["--cdp-max-message-size", String(CDP_MAX_MESSAGE_SIZE)],
+		});
+		try {
+			const browser = await chromium.connectOverCDP(server.wsEndpoint);
+			await use(browser);
+			await browser.close();
+		} finally {
+			await server.close();
+		}
 	},
 	context: async ({ context }, use) => {
 		// Exclude all e2e runs from Umami analytics.

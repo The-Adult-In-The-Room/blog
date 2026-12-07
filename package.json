@@ -46,7 +46,7 @@
     "@axe-core/playwright": "^4.14.1",
     "@biomejs/biome": "2.6.10",
     "@lhci/cli": "^0.16.1",
-    "@lightpanda/browser": "^1.6.0",
+    "@lightpanda/browser": "^2.0.1",
     "@playwright/test": "^1.65.2",
     "@rolldown/plugin-babel": "^0.3.2",
     "@tailwindcss/typography": "^0.5.20",
@@ -66,8 +66,5 @@
     "typescript": "^7.0.2",
     "vite": "^8.4.1",
     "vitest": "^5.0.5"
-  },
-  "allowScripts": {
-    "@lightpanda/browser@1.6.0": true
   }
 }
