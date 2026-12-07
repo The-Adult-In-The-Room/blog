@@ -11,8 +11,6 @@ export default defineConfig({
 	forbidOnly: !!process.env.CI,
 	retries: process.env.CI ? 2 : 0,
 	reporter: process.env.CI ? [["dot"], ["html", { open: "never" }]] : "list",
-	globalSetup: "./fixtures/globalSetup.ts",
-	globalTeardown: "./fixtures/globalTeardown.ts",
 	use: {
 		baseURL: process.env.SMOKE_BASE_URL,
 		trace: "on-first-retry",

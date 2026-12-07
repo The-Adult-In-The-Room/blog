@@ -80,15 +80,7 @@ Specs live in `e2e/acceptance/`, `e2e/smoke/`, and `e2e/regression/`.
 
 ### E2E Browser
 
-The Playwright suites run against a local [Lightpanda](https://lightpanda.io/) browser over CDP instead of launching Chromium. Lightpanda is started automatically in global setup (`e2e/fixtures/globalSetup.ts`) and the `browser` fixture in `e2e/fixtures/test.ts` connects Playwright with `chromium.connectOverCDP("ws://127.0.0.1:9222")`.
-
-Download the Lightpanda binary before running e2e tests for the first time:
-
-```bash
-npx lightpanda install
-```
-
-The binary is cached at `~/.cache/lightpanda-node/lightpanda`.
+The Playwright suites run against a local [Lightpanda](https://lightpanda.io/) browser over CDP instead of launching Chromium. The `browser` fixture in `e2e/fixtures/test.ts` starts one server per Playwright worker with `CDPServer.launch()` from `@lightpanda/browser` (on a free port, waiting for readiness) and connects with `chromium.connectOverCDP(server.wsEndpoint)`. No setup is needed — the browser binary ships with the `@lightpanda/browser` npm package and is installed by `npm ci`.
 
 ### Page Object Model
 
